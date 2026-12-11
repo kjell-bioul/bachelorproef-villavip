@@ -1,84 +1,95 @@
-%---------- Inleiding ---------------------------------------------------------
+%---------- Kleurmarkeringen (verplicht in het PDF voor Orion) ---------------
+\definecolor{mkProbleem}{HTML}{FFE08A}
+\definecolor{mkHoofd}{HTML}{9ED8FF}
+\definecolor{mkDeelProbleem}{HTML}{B8F0B0}
+\definecolor{mkDeelOplossing}{HTML}{FFC4E1}
+\newenvironment{markeer}[1]{\begin{mdframed}[linewidth=0pt,backgroundcolor=#1,innerleftmargin=3pt,innerrightmargin=3pt,innertopmargin=3pt,innerbottommargin=3pt,skipabove=4pt,skipbelow=4pt]}{\end{mdframed}}
 
-% TODO: Is dit voorstel gebaseerd op een paper van Research Methods die je
-% vorig jaar hebt ingediend? Heb je daarbij eventueel samengewerkt met een
-% andere student?
-% Zo ja, haal dan de tekst hieronder uit commentaar en pas aan.
-
-%\paragraph{Opmerking}
-
-% Dit voorstel is gebaseerd op het onderzoeksvoorstel dat werd geschreven in het
-% kader van het vak Research Methods dat ik (vorig/dit) academiejaar heb
-% uitgewerkt (met medesturent VOORNAAM NAAM als mede-auteur).
-% 
-
+%---------- Inleiding --------------------------------------------------------
 \section{Inleiding}%
 \label{sec:inleiding}
 
-Waarover zal je bachelorproef gaan? Introduceer het thema en zorg dat volgende zaken zeker duidelijk aanwezig zijn:
+VillaVip Vlaanderen heeft kleinschalige woningen waar personen met een ondersteuningsvraag wonen. Voor elke bewoner maken de medewerkers een ondersteuningsplan (IOP) op. Dat plan wordt opgevolgd en bij een herziening opnieuw bekeken. Zo'n plan past bij persoonsgerichte planning, waarvan de effecten en beperkingen in systematische reviews worden besproken \autocite{Ratti2016,SalasRuiz2023}. VillaVip heeft zelf de vraag voor dit onderzoek gegeven. De co-promotor, de zaakvoerder, legde uit wat de organisatie nodig heeft. De doelgroep is VillaVip Vlaanderen: de medewerkers die ondersteuningsplannen opmaken en opvolgen, en de zaakvoerder die ze wil kunnen analyseren.
 
-\begin{itemize}
-  \item kaderen thema
-  \item de doelgroep
-  \item de probleemstelling en (centrale) onderzoeksvraag
-  \item de onderzoeksdoelstelling
-\end{itemize}
+\subsection{Probleemstelling}
 
-Denk er aan: een typische bachelorproef is \textit{toegepast onderzoek}, wat betekent dat je start vanuit een concrete probleemsituatie in bedrijfscontext, een \textbf{casus}. Het is belangrijk om je onderwerp goed af te bakenen: je gaat voor die \textit{ene specifieke probleemsituatie} op zoek naar een goede oplossing, op basis van de huidige kennis in het vakgebied.
+\begin{markeer}{mkProbleem}
+Er is geen centrale methode om ondersteuningsplannen op te volgen. Elk plan wordt gemaakt op basis van observaties. Het wordt niet op een uniforme manier bijgehouden, is soms niet digitaal en verschilt per woning. Het plan is nu een Word-modeldocument per bewoner. Het ondertekende exemplaar is een papieren versie of een scan. Het is niet eenvoudig om na te gaan of een plan alle vereiste onderdelen bevat en past bij het kwaliteitshandboek. Doelen en opvolging staan als vrije tekst. Daardoor is het vergelijken met de vorige versie bij een herziening handwerk, en is analyse over bewoners en woningen heen bijna onmogelijk. Het plan wordt ook steeds groter (het medicatieprotocol zit er nu in) en een ondertekend plan is nodig om te kunnen starten. De status moet dus goed opvolgbaar zijn. VillaVip heeft daarom een dataplatform nodig dat plannen als gestructureerde gegevens kan bewaren en analyseren. Het is nog niet duidelijk welk platform daarvoor het best past.
+\end{markeer}
 
-De doelgroep moet ook concreet en duidelijk zijn, dus geen algemene of vaag gedefinieerde groepen zoals \emph{bedrijven}, \emph{developers}, \emph{Vlamingen}, enz. Je richt je in elk geval op it-professionals, een bachelorproef is geen populariserende tekst. Eén specifiek bedrijf (die te maken hebben met een concrete probleemsituatie) is dus beter dan \emph{bedrijven} in het algemeen.
+\subsection{Onderzoeksvragen}
 
-Formuleer duidelijk de onderzoeksvraag! De begeleiders lezen nog steeds te veel voorstellen waarin we geen onderzoeksvraag terugvinden.
+\begin{markeer}{mkHoofd}
+\textbf{Hoofdonderzoeksvraag:} Welk dataplatform past het best bij de noden van een VillaVip-woning rond het registreren en analyseren van ondersteuningsplannen?
+\end{markeer}
+\begin{markeer}{mkDeelProbleem}
+\textbf{Deelvragen probleemdomein}
+\begin{enumerate}[nosep,leftmargin=*]
+  \item Welke noden heeft een VillaVip-woning bij het opmaken, opvolgen en registreren van ondersteuningsplannen, en bij de analyse ervan tijdens een herziening?
+  \item Welke functionele en niet-functionele eisen volgen hieruit, en welke zijn prioritair?
+\end{enumerate}
+\end{markeer}
+\begin{markeer}{mkDeelOplossing}
+\textbf{Deelvragen oplossingsdomein}
+\begin{enumerate}[nosep,leftmargin=*]
+  \item Welke dataplatformen zijn geschikt om ondersteuningsplannen te centraliseren, en hoe scoren ze op de prioritaire eisen?
+  \item In welke mate voldoet een proof of concept op het gekozen platform aan de prioritaire eisen, en welke aanbevelingen volgen daaruit?
+  \item Welke analysetools zijn geschikt om op het gekozen platform analyses te maken bij de herziening van een ondersteuningsplan, en hoe goed voldoen ze aan de prioritaire eisen?
+\end{enumerate}
+\end{markeer}
 
-Schrijf ook iets over de doelstelling. Wat zie je als het concrete eindresultaat van je onderzoek, naast de uitgeschreven scriptie? Is het een proof-of-concept, een rapport met aanbevelingen, \ldots Met welk eindresultaat kan je je bachelorproef als een succes beschouwen?
+\subsection{Doelstellingen}
 
-%---------- Stand van zaken ---------------------------------------------------
+Het onderzoek levert drie dingen op: (1) een lijst met eisen in volgorde van belang, (2) een onderbouwde vergelijking van dataplatformen met een aanbeveling, en (3) een proof of concept op het gekozen platform, met alleen fictieve data. Het onderzoek is geslaagd als VillaVip ziet welk platform het best past en als het proof of concept laat zien dat doelen en observaties uniform kunnen worden geregistreerd en per doel kunnen worden vergeleken met de vorige versie.
 
+%---------- Literatuurstudie -------------------------------------------------
 \section{Literatuurstudie}%
 \label{sec:literatuurstudie}
 
-Hier beschrijf je de \emph{state-of-the-art} rondom je gekozen onderzoeksdomein, d.w.z.\ een inleidende, doorlopende tekst over het onderzoeksdomein van je bachelorproef. Je steunt daarbij heel sterk op de professionele \emph{vakliteratuur}, en niet zozeer op populariserende teksten voor een breed publiek. Wat is de huidige stand van zaken in dit domein, en wat zijn nog eventuele open vragen (die misschien de aanleiding waren tot je onderzoeksvraag!)?
+\subsection{Probleemdomein}
 
-Je mag de titel van deze sectie ook aanpassen (literatuurstudie, stand van zaken, enz.). Zijn er al gelijkaardige onderzoeken gevoerd? Wat concluderen ze? Wat is het verschil met jouw onderzoek?
+Persoonsgerichte planning wordt veel gebruikt in de zorg voor personen met een verstandelijke beperking. Systematische reviews bespreken hoe effectief die aanpak is en wat de voor- en nadelen zijn \autocite{Ratti2016,SalasRuiz2023}. Er is ook onderzoek over technologie die ondersteuners helpt, onder meer vanuit het standpunt van het ondersteunend personeel \autocite{Simmons2023}. Studies over documentatie in de ouderen- en gehandicaptenzorg bespreken welke factoren de kwaliteit van geregistreerde gegevens beïnvloeden \autocite{Tshering2024}. Ook voor kleine en middelgrote organisaties wordt het gebruik van data als belangrijk gezien \autocite{Kgakatsi2024}. Een ondersteuningsplan bevat gezondheidsinformatie (het medicatieprotocol). Daarom gelden de regels voor bijzondere categorieën van persoonsgegevens (art.~9) en de plicht om gegevens te beveiligen (art.~32) uit de GDPR \autocite{GDPR2016}.
 
-Verwijs bij elke introductie van een term of bewering over het domein naar de vakliteratuur, bijvoorbeeld~\autocite{Hykes2013}! Denk zeker goed na welke werken je refereert en waarom.
+\subsection{Oplossingsdomein}
 
-Draag zorg voor correcte literatuurverwijzingen! Een bronvermelding hoort thuis \emph{binnen} de zin waar je je op die bron baseert, dus niet er buiten! Maak meteen een verwijzing als je gebruik maakt van een bron. Doe dit dus \emph{niet} aan het einde van een lange paragraaf. Baseer nooit teveel aansluitende tekst op eenzelfde bron.
+SQLite is een ingebedde relationele database die heel breed wordt gebruikt \autocite{Gaffney2022}. DuckDB is een ingebedde database die gemaakt is voor analytische queries \autocite{Raasveldt2019}. Voor medische gegevens zijn relationele en NoSQL-databases al vergeleken \autocite{SanchezDeMadariaga2017}. Voor datawarehouses bestaan twee bekende modelleringsmethodes: de dimensionele aanpak met feitentabellen en sterschema's van Kimball \autocite{Kimball2013} en de genormaliseerde aanpak van Inmon \autocite{Inmon2005}. Om tussen opties te kiezen op basis van meerdere criteria bestaan multicriteria-methodes \autocite{Basilio2022}. De combinatie van AHP (om gewichten te bepalen) en SAW (om scores te berekenen) is al gebruikt om softwarecomponenten te beoordelen \autocite{AlNawaiseh2022}. Dat onderzoek gaat over de methode, niet over de keuze van een platform voor ondersteuningsplannen. Dat is de leemte die dit voorstel invult.
 
-Als je informatie over bronnen verzamelt in JabRef, zorg er dan voor dat alle nodige info aanwezig is om de bron terug te vinden (zoals uitvoerig besproken in de lessen Research Methods).
-
-% Voor literatuurverwijzingen zijn er twee belangrijke commando's:
-% \autocite{KEY} => (Auteur, jaartal) Gebruik dit als de naam van de auteur
-%   geen onderdeel is van de zin.
-% \textcite{KEY} => Auteur (jaartal)  Gebruik dit als de auteursnaam wel een
-%   functie heeft in de zin (bv. ``Uit onderzoek door Doll & Hill (1954) bleek
-%   ...'')
-
-Je mag deze sectie nog verder onderverdelen in subsecties als dit de structuur van de tekst kan verduidelijken.
-
-%---------- Methodologie ------------------------------------------------------
+%---------- Methodologie -----------------------------------------------------
 \section{Methodologie}%
 \label{sec:methodologie}
 
-Hier beschrijf je hoe je van plan bent het onderzoek te voeren. Welke onderzoekstechniek ga je toepassen om elk van je onderzoeksvragen te beantwoorden? Gebruik je hiervoor literatuurstudie, interviews met belanghebbenden (bv.~voor requirements-analyse), experimenten, simulaties, vergelijkende studie, risico-analyse, PoC, \ldots?
+Het onderzoek bestaat uit vier fasen, die samen alle deelvragen beantwoorden. Er is geen enquête. De resultaten zijn meetbaar via scoretabellen en een werkend proof of concept.
 
-Valt je onderwerp onder één van de typische soorten bachelorproeven die besproken zijn in de lessen Research Methods (bv.\ vergelijkende studie of risico-analyse)? Zorg er dan ook voor dat we duidelijk de verschillende stappen terug vinden die we verwachten in dit soort onderzoek!
+\paragraph{Fase 1 -- Noden en eisen (deelvragen probleemdomein 1 en 2).} Hiervoor worden een literatuurstudie, een analyse van het Word-modeldocument en een fictief voorbeeldplan, en semigestructureerde gesprekken met de co-promotor uitgevoerd. De eisen worden verdeeld in functionele en niet-functionele eisen en geordend met MoSCoW. De ``Must''-eisen zijn de prioritaire eisen: (1) observaties uniform registreren, gelinkt aan het plan en de doelen, (2) doelen en ondersteuningsafspraken als aparte gegevens (metadata) bewaren in plaats van als één tekstdocument, (3) bij een herziening per doel de evaluatie en evolutie tonen en vergelijken met de vorige versie, met een overzicht per woning. Als ``Should'' worden voorgesteld: een volledigheidscontrole tegenover het kwaliteitshandboek, statusopvolging en een versiegeschiedenis.
 
-Vermijd onderzoekstechnieken die geen objectieve, meetbare resultaten kunnen opleveren. Enquêtes, bijvoorbeeld, zijn voor een bachelorproef informatica meestal \textbf{niet geschikt}. De antwoorden zijn eerder meningen dan feiten en in de praktijk blijkt het ook bijzonder moeilijk om voldoende respondenten te vinden. Studenten die een enquête willen voeren, hebben meestal ook geen goede definitie van de populatie, waardoor ook niet kan aangetoond worden dat eventuele resultaten representatief zijn.
+\paragraph{Fase 2 -- Vergelijking van platformen (oplossingsdomein 1).} De startlijst bestaat uit PostgreSQL, SQLite, DuckDB en MongoDB. Per platform wordt de modelleringsmethode beoordeeld: Kimball (feitentabel en sterschema), Inmon (genormaliseerd datawarehouse) en een documentmodel (NoSQL). De criteria komen uit de prioritaire eisen. Daarnaast wordt gekeken naar privacy en beveiliging (GDPR art.~9 en 32), kosten en of het platform geschikt is voor een tekst-naar-(no)SQL-tool met een LLM. Dat laatste is nodig omdat medewerkers zonder technische kennis vragen in gewone taal moeten kunnen stellen. De gewichten worden bepaald met AHP en de scores berekend met SAW \autocite{AlNawaiseh2022,Basilio2022}.
 
-Uit dit onderdeel moet duidelijk naar voor komen dat je bachelorproef ook technisch voldoen\-de diepgang zal bevatten. Het zou niet kloppen als een bachelorproef informatica ook door bv.\ een student marketing zou kunnen uitgevoerd worden.
+\paragraph{Fase 3 -- Proof of concept (oplossingsdomein 2).} Op het platform met de beste score wordt een proof of concept gebouwd met alleen fictieve data, dus zonder echte gegevens van bewoners. Het wordt getest aan de Must-eisen met testscenario's die vooraf worden opgesteld. Daarbij hoort ook een kleine test van de LLM-tekst-naar-SQL-toepassing, met fictieve data.
 
-Je beschrijft ook al welke tools (hardware, software, diensten, \ldots) je denkt hiervoor te gebruiken of te ontwikkelen.
+\paragraph{Fase 4 -- Analysetools (oplossingsdomein 3).} Twee of drie analysetools worden vergeleken uit deze lijst: Power BI, Metabase, Python (Pandas/Streamlit), Qlik Sense en Grafana. Ze worden beoordeeld op privacy en GDPR, gebruiksgemak, kosten en licenties, en geschiktheid voor kwalitatieve (tekst)data. De tools die het best passen, worden gekoppeld aan het proof of concept. Daarna worden aanbevelingen geformuleerd.
 
-Probeer ook een tijdschatting te maken. Hoe lang zal je met elke fase van je onderzoek bezig zijn en wat zijn de concrete \emph{deliverables} in elke fase?
+\paragraph{Tools.} PostgreSQL, SQLite, DuckDB, MongoDB, Python, Power BI of Metabase, Git en GitHub (privé repository, zie \url{https://github.com/kjell-bioul/bachelorproef-villavip}) en \LaTeX{} voor de rapportering.
 
-%---------- Verwachte resultaten ----------------------------------------------
+\paragraph{Planning en deliverables.} De uitwerking duurt 14 weken, van 15 februari tot 21 mei 2027. De eindtekst wordt tijdens het hele traject geschreven. De laatste twee weken zijn voor afwerking en als buffer.
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.10\linewidth}p{0.27\linewidth}p{0.50\linewidth}@{}}
+\toprule
+Fase & Periode & Deliverable \\
+\midrule
+1 & 15 feb -- 5 mrt (wk 1--3) & Lijst met eisen in volgorde van belang (MoSCoW), bevestigd door de co-promotor \\
+2 & 8 -- 26 mrt (wk 4--6) & AHP-gewichten, SAW-scoretabel en aanbeveling van het platform \\
+3 & 29 mrt -- 23 apr (wk 7--10) & Werkend proof of concept met fictieve data en testrapport tegenover de Must-eisen \\
+4 & 26 apr -- 7 mei (wk 11--12) & Beoordeling van 2--3 analysetools en aanbevelingen \\
+Eind & 10 -- 21 mei (wk 13--14) & Afgewerkte bachelorproef, buffer en voorbereiding van de verdediging \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Afbakening.} De stage gaat over het centraliseren van gegevens in het algemeen. Deze bachelorproef gaat alleen over ondersteuningsplannen en de keuze van het dataplatform dat daarbij past. Er worden geen echte gegevens van bewoners gebruikt.
+
+%---------- Verwachte resultaten ---------------------------------------------
 \section{Verwacht resultaat, conclusie}%
 \label{sec:verwachte_resultaten}
 
-Hier beschrijf je welke resultaten je verwacht. Als je metingen en simulaties uitvoert, kan je hier al mock-ups maken van de grafieken samen met de verwachte conclusies. Benoem zeker al je assen en de onderdelen van de grafiek die je gaat gebruiken. Dit zorgt ervoor dat je concreet weet welk soort data je moet verzamelen en hoe je die moet meten.
-
-Wat heeft de doelgroep van je onderzoek aan het resultaat? Op welke manier zorgt jouw bachelorproef voor een meerwaarde?
-
-Hier beschrijf je wat je verwacht uit je onderzoek, met de motivatie waarom. Het is \textbf{niet} erg indien uit je onderzoek andere resultaten en conclusies vloeien dan dat je hier beschrijft: het is dan juist interessant om te onderzoeken waarom jouw hypothesen niet overeenkomen met de resultaten.
-
+Verwacht wordt dat geen enkel platform op alle criteria het best scoort. Een platform dat doelen en observaties als aparte, versieerbare gegevens opslaat, zoals een relationele database met een dimensioneel model, ondersteunt de herziening waarschijnlijk het best. Lichtere ingebedde databases scoren vooral goed op eenvoud en kost. Het proof of concept moet laten zien dat per doel de evolutie en het verschil met de vorige versie getoond kunnen worden, met een overzicht per woning. VillaVip krijgt zo een onderbouwde keuze en een basis om ondersteuningsplannen uniform te registreren en te analyseren. Als de uitkomst anders is dan verwacht, is dat ook een resultaat: dan wordt in de bachelorproef onderzocht waarom.
